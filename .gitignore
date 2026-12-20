@@ -1,0 +1,9 @@
+jarvis.db
+ENGINE/__pycache__/
+__pycache__/
+ENGINE/cookies.json
+.venv
+__pycache__
+ENGINE\__pycache__
+ENGINE\AUTH\__pycache__
+ENGINE/config.py

@@ -65,7 +65,7 @@ function canvasApp() {
 
 	init();
 
-	// eel.expose(init)
+	eel.expose(init)
 	function init() {
 		wait = 1;
 		count = wait - 1;
