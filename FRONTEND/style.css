@@ -1,10 +1,15 @@
+/* ===================== PAGE BASICS ===================== */
 
+/* Black page background; scrollbars are hidden in both directions */
 body{
   background-color: black;
   overflow-y: hidden;
   overflow-x: hidden;
 }
 
+/* ===================== JARVIS HOOD (glowing blob) ===================== */
+
+/* Container for the three blobs: a 400x400 box that centres its children */
 .square{
   position: relative;
   width: 400px;
@@ -14,19 +19,25 @@ body{
   align-items: center;
 }
 
+/* Blob 1: fills the square, has a blue glow and an irregular rounded shape.
+   Spins once every 6 seconds. */
 .square span:nth-child(1){
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
+  /* Transparent centre fading into a faint blue edge */
   background-image: radial-gradient(#6b72ff00 50%, #000dff3b 40%);
+  /* Outer and inner blue glow */
   box-shadow: 0 0 50px rgb(25, 0, 255), inset 0 0 50px rgb(25, 0, 255);
+  /* Uneven radii give the blob shape instead of a perfect circle */
   border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
   transition: 0.5s;
   animation: animate1 6s linear infinite;
 }
 
+/* Blob 2: same look, spins faster (4s) */
 .square span:nth-child(2){
   position: absolute;
   top: 0;
@@ -40,6 +51,8 @@ body{
   animation: animate2 4s linear infinite;
 }
 
+/* Blob 3: same look, spins slower (8s). The different speeds make the
+   overlapping shapes look like a moving, organic blob. */
 .square span:nth-child(3){
   position: absolute;
   top: 0;
@@ -53,6 +66,7 @@ body{
   animation: animate3 8s linear infinite;
 }
 
+/* Full 360 degree rotation, one keyframe set per blob */
 @keyframes animate1 {
   0%{
       transform: rotate(0deg);
@@ -79,29 +93,32 @@ body{
 }
 
 
-/* Input Filed Start*/
+/* ===================== INPUT FIELD START ===================== */
 
+/* The bar that holds the text box and the buttons */
 #TextInput {
-  background-color: #181818a8;
+  background-color: #181818a8;               /* semi-transparent dark grey */
   border-color: blue;
-  box-shadow: 0 0 20px rgb(25, 0, 255),
+  box-shadow: 0 0 20px rgb(25, 0, 255),      /* blue glow around the bar */
     inset 0 0 0px rgb(25, 0, 255);
   border-radius: 8px;
   color: white;
   padding: 3px 0px 3px 20px;
-  margin: 0px 20%;
+  margin: 0px 20%;                           /* keeps the bar centred with side space */
 }
 
+/* The text box itself: no border or background so it blends into the bar */
 .input-field {
   background-color: transparent;
   border: none;
   width: 95%;
-  outline: none;
+  outline: none;                             /* removes the default focus outline */
   color: white;
   font-family: cursive;
 }
 
 
+/* Small square icon buttons (send, mic, chat, settings) with a rainbow glow on hover */
 .glow-on-hover {
   width: 35px;
   height: 35px;
@@ -110,42 +127,48 @@ body{
   color: #fff;
   background: #111;
   cursor: pointer;
-  position: relative;
+  position: relative;                        /* needed so :before and :after can sit behind */
   z-index: 0;
   border-radius: 10px;
   padding: 0px;
   margin-left: 10px;
 }
 
+/* Rainbow gradient layer behind the button; blurred to look like a glow.
+   Invisible until hover. */
 .glow-on-hover:before {
   content: '';
   background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
   position: absolute;
   top: -2px;
   left: -2px;
-  background-size: 400%;
+  background-size: 400%;                     /* oversized so it can slide (see @keyframes glowing) */
   z-index: -1;
   filter: blur(5px);
-  width: calc(100% + 4px);
+  width: calc(100% + 4px);                   /* slightly bigger than the button */
   height: calc(100% + 4px);
   animation: glowing 20s linear infinite;
-  opacity: 0;
+  opacity: 0;                                /* hidden by default */
   transition: opacity .3s ease-in-out;
   border-radius: 10px;
 }
 
+/* While pressed, dim the icon colour */
 .glow-on-hover:active {
   color: #181818a8
 }
 
+/* While pressed, make the dark cover transparent so the glow shows through */
 .glow-on-hover:active:after {
   background: transparent;
 }
 
+/* On hover, reveal the rainbow glow */
 .glow-on-hover:hover:before {
   opacity: 1;
 }
 
+/* Dark cover that sits over the gradient so only the edge glows */
 .glow-on-hover:after {
   z-index: -1;
   content: '';
@@ -158,6 +181,7 @@ body{
   border-radius: 10px;
 }
 
+/* Slides the gradient left and right so the colours appear to flow */
 @keyframes glowing {
   0% {
     background-position: 0 0;
@@ -173,18 +197,20 @@ body{
 }
 
 
-/* Input Filed End*/
+/* ===================== INPUT FIELD END ===================== */
 
 
 
 
 
-/* Chat Box Start */
+/* ===================== CHAT BOX START ===================== */
 
+/* Background of the side chat panel (the Bootstrap offcanvas) */
 .chat-canvas{
 background-color: #191919
 }
 
+/* JARVIS's messages: cyan outline, faint cyan fill, flat top-left corner */
 .receiver_message{
 padding: 8px;
 border: 2px solid cyan;
@@ -194,6 +220,7 @@ color: white;
 background-color: #0dcaf014;
 }
 
+/* The user's messages: solid blue bubble, flat bottom-right-ish corner */
 .sender_message{
 padding: 8px;
 border: 1px solid #0045ff;
@@ -202,13 +229,18 @@ width: auto;
 color: white;
 background-color: #0045ff;
 }
+
+/* Wrapper that stops a bubble from taking more than 80% of the panel width */
 .width-size{
 max-width: 80%;
 width: auto;
 }
-/* Chat Box Start End*/
+/* ===================== CHAT BOX END ===================== */
 
 
+/* ===================== START SCREEN LOADER ===================== */
+
+/* Frame holding the 6 stacked SVG layers. It is 455px square and centres the layers. */
 .svg-frame {
   position: relative;
   width: 455px;
@@ -220,6 +252,9 @@ width: auto;
   animation: change-view 2s ease-in infinite;
 }
 
+/* Tilt/skew animation. --i is the layer index (set inline in the HTML),
+   so higher layers shift further and the stack looks 3D.
+   0-50%: flat. 70-100%: rotated, skewed and offset. */
 @keyframes change-view {
 
   0%,
@@ -233,6 +268,8 @@ width: auto;
   }
 }
 
+/* Every SVG layer: stacked on top of each other, same size, blue glow,
+   and animated with change-view (alternating back and forth) */
 svg {
   position: absolute;
   transition: 0.5s;
@@ -244,6 +281,7 @@ svg {
   filter: drop-shadow(0 0 12px #00aaff);
 }
 
+/* Inner groups of the loader: each one rotates around its own centre */
 #big-centro,
 #outter1,
 #solo-lines,
@@ -257,6 +295,7 @@ svg {
   animation: rotate 4s ease-in-out infinite alternate;
 }
 
+/* Different start offsets (negative delay) so the parts don't move in sync */
 #big-centro {
   animation-delay: -1.5s;
 }
@@ -269,17 +308,20 @@ svg {
   animation-delay: -2.2s;
 }
 
+/* Dots rotate slower (7s) */
 #bottom-dots,
 #top-dots {
   animation-duration: 7s;
 }
 
+/* These two use 6s with a -3s offset */
 #center-lines,
 #outter-center {
   animation-duration: 6s;
   animation-delay: -3s;
 }
 
+/* Rotates to a full turn (it starts from the current angle by default) */
 @keyframes rotate {
   to {
     transform: rotate(360deg);

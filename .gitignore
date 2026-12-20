@@ -1,9 +1,42 @@
+# ===================== PRIVATE DATA =====================
+
+# Your local database (apps, websites and contacts with phone numbers).
+# Keeps personal contact details out of the repository.
+
+# ---------------
 jarvis.db
+# ---------------
+# Config file that holds your Gemini and Picovoice keys.
+# Good that it's ignored, but see the notes below.
+
+# -------------------
+ENGINE/config.py
+# -------------------
+
+
+# Saved login cookies (the HugChat leftover). Treat them like passwords.
+
+# ---------------------
+ENGINE/cookies.json
+# ---------------------
+
+# ===================== PYTHON CACHE =====================
+
+# Compiled bytecode that Python generates automatically
+
+
+# --------------------------
 ENGINE/__pycache__/
 __pycache__/
-ENGINE/cookies.json
-.venv
 __pycache__
 ENGINE\__pycache__
 ENGINE\AUTH\__pycache__
-ENGINE/config.py
+# --------------------------
+
+# ===================== VIRTUAL ENVIRONMENT =====================
+
+# Your local Python environment (packages are listed in requirements.txt instead)
+
+# ---------------
+.venv
+# ---------------
